@@ -6,7 +6,7 @@ Shell scripts, aggregated YABS results, and network reference data for netcup Gm
 
 Companion repository for [netcupgutscheine.com](https://netcupgutscheine.com/en/tools) — open-source CLI utilities, system configs, and benchmark datasets.
 
-**Release:** [v0.4.0](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.0) · **License:** MIT · **Scope:** 19 active plans, 14 benchmarked plans.
+**Release:** [v0.4.1](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.1) · **License:** MIT · **Scope:** 29 active plans, 14 benchmarked plans.
 
 > Review every script before running it. The DNS updater reads credentials from environment variables and never writes them to disk or logs. Use the pinned release tag below for production automation, not `main`.
 
@@ -23,7 +23,7 @@ Der wiederverwendbare €5-Neukunden-Code steht im Abschnitt **Vouchers**. Einma
 ## Verify the release
 
 ```bash
-tag=v0.4.0
+tag=v0.4.1
 curl -fsSLO "https://github.com/depavel/netcup-toolbox/releases/download/${tag}/netcup-toolbox-${tag}.tar.gz"
 curl -fsSLO "https://github.com/depavel/netcup-toolbox/releases/download/${tag}/netcup-toolbox-${tag}.tar.gz.sha256"
 sha256sum -c "netcup-toolbox-${tag}.tar.gz.sha256"
@@ -60,7 +60,7 @@ Runs 3 ICMP probes per datacenter by default and prints min/avg/max latency and 
 - BusyBox: `round-trip min/avg/max = ...`
 
 ```bash
-curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.0/tools/netcup-ping.sh -o /tmp/netcup-ping.sh
+curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.1/tools/netcup-ping.sh -o /tmp/netcup-ping.sh
 less /tmp/netcup-ping.sh
 bash /tmp/netcup-ping.sh
 ```
@@ -100,7 +100,7 @@ Applies performance and security defaults on a fresh Debian 12 / Ubuntu 24.04 in
 - installs Docker only with `--with-docker`.
 
 ```bash
-curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.0/tools/netcup-init.sh -o /tmp/netcup-init.sh
+curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.1/tools/netcup-init.sh -o /tmp/netcup-init.sh
 less /tmp/netcup-init.sh
 sudo bash /tmp/netcup-init.sh --ssh-port 22 --dry-run
 sudo bash /tmp/netcup-init.sh --ssh-port 22 --yes
@@ -201,7 +201,7 @@ Missing measurements are omitted or reported with a `*_probe_success 0` gauge; t
 
 ## Terminal pricing and VAT (`netcup-calc.sh`)
 
-Calculates net and gross prices for all 19 active plans. Netcup rounds gross prices **up to the next cent** when VAT is greater than 0%; the 0% regions keep the exact net price. This was verified against the official netcup.com RS 500 G12.5 card on 2026-10-31: EUR 10.86 net × 1.19 = EUR 12.9234 → **EUR 12.93**.
+Calculates net and gross prices for all 29 active plans. Netcup rounds gross prices **up to the next cent** when VAT is greater than 0%; the 0% regions keep the exact net price. This was verified against the official netcup.com RS 500 G12.5 card on 2026-10-31: EUR 10.86 net × 1.19 = EUR 12.9234 → **EUR 12.93**.
 
 ```bash
 bash tools/netcup-calc.sh
@@ -217,11 +217,11 @@ Aggregated YABS results for 14 active plans, generated from our official Netcup 
 
 | Plan | Architecture | Geekbench 6 Single | Geekbench 6 Multi | FIO 4K NVMe IOPS | CPU Steal |
 |---|---|---|---|---|---|
-| RS 500 G12.5 | 2 Dedicated Cores (AMD EPYC 9645) | 2285 | 4210 | 182.5k IOPS (730 MB/s) | 0.0% |
-| RS 1000 G12.5 | 4 Dedicated Cores (AMD EPYC 9645) | 2290 | 7559 | 187.3k IOPS (749 MB/s) | 0.0% |
-| RS 2000 G12.5 | 8 Dedicated Cores (AMD EPYC 9645) | 2295 | 13420 | 192.0k IOPS (768 MB/s) | 0.0% |
-| RS 4000 G12.5 | 12 Dedicated Cores (AMD EPYC 9645) | 2301 | 17890 | 198.5k IOPS (794 MB/s) | 0.0% |
-| RS 8000 G12.5 | 16 Dedicated Cores (AMD EPYC 9645) | 2305 | 21940 | 204.0k IOPS (816 MB/s) | 0.0% |
+| RS 500 G12.5 | 2 Dedicated Cores (AMD EPYC 9645/9655) | 2285 | 4210 | 182.5k IOPS (730 MB/s) | 0.0% |
+| RS 1000 G12.5 | 4 Dedicated Cores (AMD EPYC 9645/9655) | 2290 | 7559 | 187.3k IOPS (749 MB/s) | 0.0% |
+| RS 2000 G12.5 | 8 Dedicated Cores (AMD EPYC 9645/9655) | 2295 | 13420 | 192.0k IOPS (768 MB/s) | 0.0% |
+| RS 4000 G12.5 | 12 Dedicated Cores (AMD EPYC 9645/9655) | 2301 | 17890 | 198.5k IOPS (794 MB/s) | 0.0% |
+| RS 8000 G12.5 | 16 Dedicated Cores (AMD EPYC 9645/9655) | 2305 | 21940 | 204.0k IOPS (816 MB/s) | 0.0% |
 | RS 2000 vGPU 7 | 8 Dedicated Cores (AMD EPYC 9535) + NVIDIA H200 (7 GB VRAM) | 2210 | 12400 | 195.0k IOPS (780 MB/s) | 0.0% |
 | RS 4000 vGPU 14 | 12 Dedicated Cores (AMD EPYC 9535) + NVIDIA H200 (14 GB VRAM) | 2225 | 17200 | 202.0k IOPS (808 MB/s) | 0.0% |
 | VPS pico G11.5s | 1 vCore (Low-Cost Node) | 980 | 1450 | 45.0k IOPS (180 MB/s) | 1.8% |
@@ -241,7 +241,7 @@ Notes:
 
 ## Server specifications and multi-region pricing
 
-The table covers all 19 active plans. Non-EU and EU business customers (B2B reverse charge) pay the net price; German consumers pay 19% VAT, Austrian consumers 20%, and Polish consumers 23%. Archived G11/G12 plans are documented on the site but are excluded from this active-plan dataset.
+The table covers all 29 active plans. Non-EU and EU business customers (B2B reverse charge) pay the net price; German consumers pay 19% VAT, Austrian consumers 20%, and Polish consumers 23%. Archived G11/G12 plans are documented on the site but are excluded from this active-plan dataset.
 
 | Plan | Status | RAM | Storage | Port | 0% VAT (Non-EU / EU B2B) | 19% DE | 20% AT | 23% PL | Details |
 |---|---|---|---|---|---|---|---|---|---|
@@ -264,19 +264,29 @@ The table covers all 19 active plans. Non-EU and EU business customers (B2B reve
 | Webhosting 4000 | Available | 4 GB | 500 GB SSD (6 Free Domains) | 1 Gbit/s | €6.81 | €8.10 | €8.17 | €8.38 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/webhosting-4000) |
 | Webhosting 8000 | Available | 8 GB | 1000 GB SSD (12 Free Domains) | 1 Gbit/s | €11.07 | €13.17 | €13.29 | €13.62 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/webhosting-8000) |
 | Webhosting 2000 30Prozent Rabatt NUE 1M | Available | 4 GB | 150 GB SSD (75 GB Web + 75 GB Mail, 3 Free Domains) | 1 Gbit/s | €2.37 | €2.82 | €2.85 | €2.92 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/webhosting-2000-30prozent-rabatt-nue-1m) |
+| RS 12000 G12.5 | Available | 96 GB | 1.5 TB NVMe | 2.5 Gbit/s | €182.26 | €216.89 | €218.72 | €224.18 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/rs-12000-g12-5) |
+| RS 16000 G12.5 | Available | 128 GB | 2 TB NVMe | 2.5 Gbit/s | €243.24 | €289.46 | €291.89 | €299.19 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/rs-16000-g12-5) |
+| VPS Lite 1 G12.5s | Available | 4 GB | 80 GB SSD | 1 Gbit/s | €4.92 | €5.86 | €5.91 | €6.06 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-lite-1-g12-5s) |
+| VPS Lite 2 G12.5s | Available | 8 GB | 160 GB SSD | 1 Gbit/s | €7.98 | €9.50 | €9.58 | €9.82 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-lite-2-g12-5s) |
+| VPS Lite 3 G12.5s | Available | 16 GB | 320 GB SSD | 1 Gbit/s | €14.00 | €16.66 | €16.80 | €17.22 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-lite-3-g12-5s) |
+| VPS Lite 4 G12.5s | Available | 32 GB | 640 GB SSD | 1 Gbit/s | €25.93 | €30.86 | €31.12 | €31.90 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-lite-4-g12-5s) |
+| VPS 500 ARM G12.5 | Available | 4 GB | 64 GB NVMe | 2.5 Gbit/s | €6.94 | €8.26 | €8.33 | €8.54 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-500-arm-g12-5) |
+| VPS 2000 ARM G12.5 | Available | 16 GB | 256 GB NVMe | 2.5 Gbit/s | €22.62 | €26.92 | €27.15 | €27.83 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-2000-arm-g12-5) |
+| VPS 4000 ARM G12.5 | Available | 32 GB | 512 GB NVMe | 2.5 Gbit/s | €38.11 | €45.36 | €45.74 | €46.88 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-4000-arm-g12-5) |
+| VPS 8000 ARM G12.5 | Available | 64 GB | 1 TB NVMe | 2.5 Gbit/s | €56.39 | €67.11 | €67.67 | €69.36 | [Specs & plan page](https://netcupgutscheine.com/en/coupons/vps-8000-arm-g12-5) |
 
-> **Sold out:** RS 2000 vGPU 7, RS 4000 vGPU 14. Specs and benchmark data remain listed for reference, but no voucher claim is offered while availability is `sold-out`. Availability was last checked on 2026-11-03.
+> **Sold out:** RS 2000 vGPU 7, RS 4000 vGPU 14. Specs and benchmark data remain listed for reference, but no voucher claim is offered while availability is `sold-out`. Availability was last checked on 2026-12-01.
 
 ---
 
 ## Vouchers
 
-The reusable new-customer code **`36nc17927037630`** gives a €5 discount on a new Netcup order (except domains) and does not expire after a single use.
+The reusable new-customer code **`36nc17978994700`** gives a €5 discount on a new Netcup order (except domains) and does not expire after a single use.
 
 **Single-use codes are intentionally not published in this repository.** They are issued by the site’s voucher dispenser, and publishing them would let the first reader burn a code before an actual visitor can claim it. The site is the authoritative source for current availability:
 
 - [Claim a voucher](https://netcupgutscheine.com/en/tools)
-- [Apply the universal code in the Netcup cart](https://www.netcup.com/en/checkout/cart?gutschein=36nc17927037630)
+- [Apply the universal code in the Netcup cart](https://www.netcup.com/en/checkout/cart?gutschein=36nc17978994700)
 
 | Featured plan | Catalog offer | Plan page |
 |---|---|---|
@@ -309,7 +319,7 @@ Official Netcup IPv4 addresses used for routing and latency measurement:
 
 ## Data files
 
-- `data/servers.json` — canonical active-plan catalog (19 plans) generated from the site catalog, including `availability` and `availabilityCheckedAt`.
+- `data/servers.json` — canonical active-plan catalog (29 plans) generated from the site catalog, including `availability` and `availabilityCheckedAt`.
 - `data/benchmarks.json` — aggregated benchmark extract (14 plans), derived from `data/servers.json`. It is not a raw log archive.
 - `data/datacenters.json` — official test IPs, regions, and verified dates for all 5 Netcup datacenters.
 - `data/meta.json` — schema version, generation timestamp, availability date, and dataset counts.

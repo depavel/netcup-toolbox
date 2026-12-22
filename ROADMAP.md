@@ -1,6 +1,6 @@
 # Roadmap
 
-Current release: [v0.4.0](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.0).
+Current release: [v0.4.1](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.1).
 
 ## Current tools
 - `tools/netcup-ping.sh`: ICMP latency test for the 5 official Netcup test IPs; iputils and BusyBox parsing.

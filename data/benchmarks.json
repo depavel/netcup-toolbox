@@ -2,7 +2,7 @@
   {
     "id": "rs-500-g12-5",
     "name": "RS 500 G12.5",
-    "cpu": "2 Dedicated Cores (AMD EPYC 9645)",
+    "cpu": "2 Dedicated Cores (AMD EPYC 9645/9655)",
     "ramGb": 4,
     "storage": "64 GB NVMe",
     "benchmarks": {
@@ -16,7 +16,7 @@
   {
     "id": "rs-1000-g12-5",
     "name": "RS 1000 G12.5",
-    "cpu": "4 Dedicated Cores (AMD EPYC 9645)",
+    "cpu": "4 Dedicated Cores (AMD EPYC 9645/9655)",
     "ramGb": 8,
     "storage": "128 GB NVMe",
     "benchmarks": {
@@ -30,7 +30,7 @@
   {
     "id": "rs-2000-g12-5",
     "name": "RS 2000 G12.5",
-    "cpu": "8 Dedicated Cores (AMD EPYC 9645)",
+    "cpu": "8 Dedicated Cores (AMD EPYC 9645/9655)",
     "ramGb": 16,
     "storage": "256 GB NVMe",
     "benchmarks": {
@@ -44,7 +44,7 @@
   {
     "id": "rs-4000-g12-5",
     "name": "RS 4000 G12.5",
-    "cpu": "12 Dedicated Cores (AMD EPYC 9645)",
+    "cpu": "12 Dedicated Cores (AMD EPYC 9645/9655)",
     "ramGb": 32,
     "storage": "512 GB NVMe",
     "benchmarks": {
@@ -58,7 +58,7 @@
   {
     "id": "rs-8000-g12-5",
     "name": "RS 8000 G12.5",
-    "cpu": "16 Dedicated Cores (AMD EPYC 9645)",
+    "cpu": "16 Dedicated Cores (AMD EPYC 9645/9655)",
     "ramGb": 64,
     "storage": "1 TB NVMe",
     "benchmarks": {

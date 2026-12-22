@@ -101,6 +101,16 @@ PLANS=(
   "Webhosting 4000|6.8067"
   "Webhosting 8000|11.0672"
   "Webhosting 2000 30Prozent Rabatt NUE 1M|2.3697"
+  "RS 12000 G12.5|182.26"
+  "RS 16000 G12.5|243.24"
+  "VPS Lite 1 G12.5s|4.92"
+  "VPS Lite 2 G12.5s|7.98"
+  "VPS Lite 3 G12.5s|14"
+  "VPS Lite 4 G12.5s|25.93"
+  "VPS 500 ARM G12.5|6.94"
+  "VPS 2000 ARM G12.5|22.62"
+  "VPS 4000 ARM G12.5|38.11"
+  "VPS 8000 ARM G12.5|56.39"
 )
 
 if [ "$OUTPUT_MODE" = "table" ]; then
@@ -151,7 +161,7 @@ if [ "$OUTPUT_MODE" = "json" ]; then
   printf '\n]\n'
 else
   echo "--------------------------------------------------------------------------------"
-  echo "Universal New Customer Voucher: 36nc17927037630 (€5 instant discount)"
+  echo "Universal New Customer Voucher: 36nc17978994700 (€5 instant discount)"
   echo "Web VAT Calculator: https://netcupgutscheine.com/en/tools#calc"
   echo ""
 fi

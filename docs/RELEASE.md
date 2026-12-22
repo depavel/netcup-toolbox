@@ -18,11 +18,13 @@ From the private repository:
 
 ```bash
 npm run export:satellite
+npm run guard:public
 SATELLITE_RELEASE_TAG=v0.4.0 npm run sync:satellite
 ```
 
-The sync script rebuilds all generated files, commits them, pushes `main`, and
-pushes the tag. The public `Release` workflow then builds
+The sync rebuilds all generated files, runs the public guard, commits them with
+the neutral identity `Netcup Toolbox <info@netcupgutscheine.com>`, pushes `main`,
+and pushes the tag. The public `Release` workflow then builds
 `netcup-toolbox-<tag>.tar.gz`, writes its `.sha256`, verifies `CHECKSUMS.txt`,
 and attaches all three assets to the GitHub release.
 
@@ -41,6 +43,7 @@ sha256sum -c CHECKSUMS.txt
 ## Definition of done
 
 - [ ] `npm run export:satellite` regenerates the public tree.
+- [ ] `npm run guard:public` passes with zero violations.
 - [ ] `npm run typecheck`, `npm run lint`, `npm run test`, and the public CI pass.
 - [ ] Every new script has `--help` and a `--self-test` where parsing or
       calculation is involved.

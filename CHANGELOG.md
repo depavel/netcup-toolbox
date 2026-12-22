@@ -2,6 +2,12 @@
 
 All notable changes to `netcup-toolbox` are documented here.
 
+## 0.4.1 - 2026-12-22
+
+### Changed
+
+- Rotated the public reusable €5 new-customer voucher to the current Netcup partner account and regenerated the README and `netcup-calc.sh` headline with the new code.
+
 ## 0.4.0 - 2026-11-08
 
 ### Added
