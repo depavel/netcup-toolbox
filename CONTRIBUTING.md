@@ -15,7 +15,7 @@ See [docs/AUTH.md](docs/AUTH.md) for CCP vs SCP REST authentication and
 1. Run YABS on a clean instance after reviewing the downloaded script.
 2. Record the OS image, kernel, YABS version, and test date.
 3. Open a pull request or issue with the raw output; do not edit `data/*.json` by hand.
-   The files are generated from the site catalog and are overwritten on sync.
+   The files are generated automatically and overwritten on sync.
 
 ## Security
 - Never commit API keys, customer numbers, passwords, private keys, or private server addresses.

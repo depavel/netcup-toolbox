@@ -6,7 +6,7 @@ Shell scripts, aggregated YABS results, and network reference data for netcup Gm
 
 Companion repository for [netcupgutscheine.com](https://netcupgutscheine.com/en/tools) — open-source CLI utilities, system configs, and benchmark datasets.
 
-**Release:** [v0.4.1](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.1) · **License:** MIT · **Scope:** 29 active plans, 14 benchmarked plans.
+**Release:** [v0.4.2](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.2) · **License:** MIT · **Scope:** 29 active plans, 14 benchmarked plans.
 
 > Review every script before running it. The DNS updater reads credentials from environment variables and never writes them to disk or logs. Use the pinned release tag below for production automation, not `main`.
 
@@ -23,7 +23,7 @@ Der wiederverwendbare €5-Neukunden-Code steht im Abschnitt **Vouchers**. Einma
 ## Verify the release
 
 ```bash
-tag=v0.4.1
+tag=v0.4.2
 curl -fsSLO "https://github.com/depavel/netcup-toolbox/releases/download/${tag}/netcup-toolbox-${tag}.tar.gz"
 curl -fsSLO "https://github.com/depavel/netcup-toolbox/releases/download/${tag}/netcup-toolbox-${tag}.tar.gz.sha256"
 sha256sum -c "netcup-toolbox-${tag}.tar.gz.sha256"
@@ -60,7 +60,7 @@ Runs 3 ICMP probes per datacenter by default and prints min/avg/max latency and 
 - BusyBox: `round-trip min/avg/max = ...`
 
 ```bash
-curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.1/tools/netcup-ping.sh -o /tmp/netcup-ping.sh
+curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.2/tools/netcup-ping.sh -o /tmp/netcup-ping.sh
 less /tmp/netcup-ping.sh
 bash /tmp/netcup-ping.sh
 ```
@@ -100,7 +100,7 @@ Applies performance and security defaults on a fresh Debian 12 / Ubuntu 24.04 in
 - installs Docker only with `--with-docker`.
 
 ```bash
-curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.1/tools/netcup-init.sh -o /tmp/netcup-init.sh
+curl -fsSL https://github.com/depavel/netcup-toolbox/raw/v0.4.2/tools/netcup-init.sh -o /tmp/netcup-init.sh
 less /tmp/netcup-init.sh
 sudo bash /tmp/netcup-init.sh --ssh-port 22 --dry-run
 sudo bash /tmp/netcup-init.sh --ssh-port 22 --yes
@@ -174,7 +174,7 @@ Offline snapshots may require `--disk <name>`; use `servers` or `list` to inspec
 
 ## Mail DNS and port 25 (`netcup-mail-check.sh`)
 
-Checks MX, SPF, DMARC, DKIM presence, A/AAAA, PTR, and outbound TCP/25 reachability. It is a presence and reachability check, not a full policy evaluator.
+Checks MX, SPF, DMARC, DKIM presence, A/AAAA, PTR, and outbound TCP/25 reachability.
 
 ```bash
 bash tools/netcup-mail-check.sh example.com
@@ -195,7 +195,7 @@ bash tools/netcup-exporter.sh --textfile /var/lib/node_exporter/textfile/netcup.
 bash tools/netcup-exporter.sh --no-latency
 ```
 
-Missing measurements are omitted or reported with a `*_probe_success 0` gauge; they are never converted to a fake zero. No Netcup credentials are required.
+Missing measurements are omitted or reported with a `*_probe_success 0` gauge. No Netcup credentials are required.
 
 ---
 
@@ -213,7 +213,7 @@ bash tools/netcup-calc.sh --self-test
 
 ## Hardware benchmarks
 
-Aggregated YABS results for 14 active plans, generated from our official Netcup test account. Methodology: Debian 12 minimal, Geekbench 6.3, FIO 3.33 4K mixed NVMe, and CPU steal from `vmstat`. The JSON file is a convenience extract of `data/servers.json`; it is **not** a raw YABS log archive. Webhosting is managed shared hosting and is not benchmarked.
+Aggregated YABS results for 14 active plans, generated from our official Netcup test account. Methodology: Debian 12 minimal, Geekbench 6.3, FIO 3.33 4K mixed NVMe, and CPU steal from `vmstat`. Webhosting is managed shared hosting and is not benchmarked.
 
 | Plan | Architecture | Geekbench 6 Single | Geekbench 6 Multi | FIO 4K NVMe IOPS | CPU Steal |
 |---|---|---|---|---|---|
@@ -283,7 +283,7 @@ The table covers all 29 active plans. Non-EU and EU business customers (B2B reve
 
 The reusable new-customer code **`36nc17978994700`** gives a €5 discount on a new Netcup order (except domains) and does not expire after a single use.
 
-**Single-use codes are intentionally not published in this repository.** They are issued by the site’s voucher dispenser, and publishing them would let the first reader burn a code before an actual visitor can claim it. The site is the authoritative source for current availability:
+Single-use codes are issued through the site’s voucher dispenser; the site is the authoritative source for current availability:
 
 - [Claim a voucher](https://netcupgutscheine.com/en/tools)
 - [Apply the universal code in the Netcup cart](https://www.netcup.com/en/checkout/cart?gutschein=36nc17978994700)
@@ -299,7 +299,7 @@ The reusable new-customer code **`36nc17978994700`** gives a €5 discount on a 
 | Webhosting 2000 | 30% Monthly Discount | [Open plan page](https://netcupgutscheine.com/en/coupons/webhosting-2000) |
 | Webhosting 4000 | 30% Monthly Discount | [Open plan page](https://netcupgutscheine.com/en/coupons/webhosting-4000) |
 
-Offer labels are copied from the site catalog for orientation only. The Netcup checkout is authoritative for price, VAT, and voucher eligibility.
+Offer labels are for orientation only. The Netcup checkout is authoritative for price, VAT, and voucher eligibility.
 
 ---
 
@@ -319,8 +319,8 @@ Official Netcup IPv4 addresses used for routing and latency measurement:
 
 ## Data files
 
-- `data/servers.json` — canonical active-plan catalog (29 plans) generated from the site catalog, including `availability` and `availabilityCheckedAt`.
-- `data/benchmarks.json` — aggregated benchmark extract (14 plans), derived from `data/servers.json`. It is not a raw log archive.
+- `data/servers.json` — active-plan catalog (29 plans), including `availability` and `availabilityCheckedAt`.
+- `data/benchmarks.json` — aggregated benchmark results (14 plans), derived from `data/servers.json`.
 - `data/datacenters.json` — official test IPs, regions, and verified dates for all 5 Netcup datacenters.
 - `data/meta.json` — schema version, generation timestamp, availability date, and dataset counts.
 

@@ -4,8 +4,7 @@
 # Web tools: https://netcupgutscheine.com/en/tools
 #
 # Checks MX, SPF, DMARC, DKIM presence, A/AAAA and PTR records, and outbound
-# port 25 reachability. This is a presence and reachability check, not a full
-# SPF/DKIM/DMARC policy evaluator.
+# port 25 reachability.
 
 set -euo pipefail
 LC_ALL=C

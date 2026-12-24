@@ -2,6 +2,12 @@
 
 All notable changes to `netcup-toolbox` are documented here.
 
+## 0.4.2 - 2026-12-24
+
+### Changed
+
+- Cleaned README, data documentation, and script headers: removed internal meta notes and clarified benchmark and availability wording.
+
 ## 0.4.1 - 2026-12-22
 
 ### Changed
@@ -30,7 +36,7 @@ All notable changes to `netcup-toolbox` are documented here.
 - `tools/netcup-calc.sh`: `--json`, `--plan`, `--help`, and `--version`;
   locale-independent decimal formatting.
 - `tools/netcup-init.sh`: `--force` escape hatch when the SSH listener cannot be
-  verified; the default now fails closed instead of enabling UFW blindly.
+  verified; the default now verifies SSH is listening before enabling UFW.
 - `tools/netcup-vlan.sh`: auto-detects netplan vs ifupdown, validates the
   interface and the required network tools before `--apply`.
 - `data/datacenters.json` with official test IPs, regions, and verification dates.
@@ -118,9 +124,8 @@ All notable changes to `netcup-toolbox` are documented here.
 
 - Single-use voucher codes are no longer published in the README. The
   repository lists the reusable new-customer code and links to the site's
-  dispenser, so a reader cannot burn a one-time code before a visitor claims it.
-- Data files are generated from the site catalog. `data/benchmarks.json` is
-  labelled as an aggregated extract, not raw YABS logs.
+  dispenser.
+- Data files are generated from the site catalog. `data/benchmarks.json` contains aggregated YABS results.
 - README commands are pinned to a release tag instead of `main`.
 - Added CI (shellcheck, syntax checks, self-tests, JSON validation, checksums),
   `SECURITY.md`, and release checksums.

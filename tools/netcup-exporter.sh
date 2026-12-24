@@ -7,7 +7,7 @@
 # Web tools: https://netcupgutscheine.com/en/tools
 #
 # No Netcup credentials are required. Missing measurements are omitted (or
-# reported with a *_probe_success 0 gauge), never converted to a fake zero.
+# reported with a *_probe_success 0 gauge).
 
 set -euo pipefail
 LC_ALL=C

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current release: [v0.4.1](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.1).
+Current release: [v0.4.2](https://github.com/depavel/netcup-toolbox/releases/tag/v0.4.2).
 
 ## Current tools
 - `tools/netcup-ping.sh`: ICMP latency test for the 5 official Netcup test IPs; iputils and BusyBox parsing.
@@ -12,8 +12,8 @@ Current release: [v0.4.1](https://github.com/depavel/netcup-toolbox/releases/tag
 - `tools/netcup-mail-check.sh`: MX, SPF, DMARC, DKIM, PTR, and port 25 checks.
 - `tools/netcup-exporter.sh`: Prometheus textfile metrics for host health and Netcup latency.
 - `tools/netcup-calc.sh`: terminal VAT and billing calculator for all active plans; ceiling rounding.
-- `data/servers.json`: active-plan catalog generated from the site catalog, including availability.
-- `data/benchmarks.json`: aggregated YABS extract derived from `data/servers.json`.
+- `data/servers.json`: active-plan catalog, including availability.
+- `data/benchmarks.json`: aggregated YABS results derived from `data/servers.json`.
 - `data/datacenters.json`: official test IPs and region metadata.
 - `data/meta.json`: schema version, generation timestamp, and dataset counts.
 

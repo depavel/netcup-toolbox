@@ -1,24 +1,20 @@
 # Data files
 
-All files under `data/` are generated from the site catalog and overwritten on
-sync. Do not edit them by hand.
+All files under `data/` are generated and overwritten on sync. Do not edit
+them by hand.
 
 | File | Contents |
 |---|---|
 | `data/servers.json` | 19 active plans with specs, net price, contract term, voucher eligibility, availability, and benchmark data. |
-| `data/benchmarks.json` | Aggregated YABS extract for 14 benchmarked plans. It is not a raw log archive. |
+| `data/benchmarks.json` | Aggregated YABS results for 14 benchmarked plans. |
 | `data/datacenters.json` | Official Netcup test IPs, region labels, verification dates, and recommended plan IDs for all 5 datacenters. |
 | `data/meta.json` | Schema version, generation timestamp, latest availability check, and dataset counts. |
 
 ## Availability semantics
 
-`availability` is either `available` or `sold-out`. It is never `null` or an
-empty string. `availabilityCheckedAt` is the date of the last manual check.
-
-- `sold-out` means the plan is still listed for specs and benchmarks, but no
-  voucher claim or purchase CTA is offered.
-- A missing or unknown value is a data error, not "available". The generator
-  fails closed if the site catalog does not provide the field.
+`availability` is either `available` or `sold-out`; `availabilityCheckedAt` is
+the date of the last manual check. A `sold-out` plan remains listed with specs
+and benchmarks, but has no voucher claim or purchase link.
 
 ## Freshness
 
